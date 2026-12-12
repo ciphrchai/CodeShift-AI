@@ -1,0 +1,544 @@
+{
+  "description": "Golden characterization cases for the PAYBATCH legacy payroll system. Expected values were captured by running the legacy code (eval/capture_golden.py).",
+  "entrypoint": "payroll_runner.py",
+  "interpreter": "python",
+  "comparison": "json-records",
+  "record_collections": {
+    "records": "emp_id",
+    "rejected": "emp_id"
+  },
+  "money_fields": [
+    "gross",
+    "tax",
+    "net",
+    "overtime",
+    "bonus"
+  ],
+  "money_tolerance": 0.01,
+  "cases": [
+    {
+      "id": "main_batch",
+      "description": "Standard weekly batch (12 employees, overtime, weekend crew, seniority, terminated)",
+      "args": [
+        "sample_input.txt"
+      ],
+      "files": {},
+      "expected": {
+        "exit_code": 0,
+        "stdout_json": {
+          "count": 11,
+          "operator": "PAYOPS",
+          "records": [
+            {
+              "bonus": 29.07,
+              "dept": "ACCT",
+              "emp_id": "E1001",
+              "gross": 998.07,
+              "hours": 38.0,
+              "name": "Alice Johnson",
+              "net": 848.36,
+              "overtime": 0.0,
+              "tax": 149.71
+            },
+            {
+              "bonus": 13.57,
+              "dept": "OPS",
+              "emp_id": "E1002",
+              "gross": 918.26,
+              "hours": 45.5,
+              "name": "Bob Smith",
+              "net": 808.07,
+              "overtime": 154.69,
+              "tax": 110.19
+            },
+            {
+              "bonus": 19.26,
+              "dept": "ENG",
+              "emp_id": "E1003",
+              "gross": 1303.26,
+              "hours": 40.0,
+              "name": "Carol White",
+              "net": 1107.77,
+              "overtime": 0.0,
+              "tax": 195.49
+            },
+            {
+              "bonus": 0.0,
+              "dept": "WKND",
+              "emp_id": "E1004",
+              "gross": 976.0,
+              "hours": 52.0,
+              "name": "David Brown",
+              "net": 829.6,
+              "overtime": 366.0,
+              "tax": 146.4
+            },
+            {
+              "bonus": 26.08,
+              "dept": "ENG",
+              "emp_id": "E1005",
+              "gross": 1764.67,
+              "hours": 41.5,
+              "name": "Eve Davis",
+              "net": 1552.91,
+              "overtime": 92.59,
+              "tax": 211.76
+            },
+            {
+              "bonus": 25.14,
+              "dept": "OPS",
+              "emp_id": "E1006",
+              "gross": 863.27,
+              "hours": 37.5,
+              "name": "Frank Miller",
+              "net": 863.27,
+              "overtime": 0.0,
+              "tax": 0.0
+            },
+            {
+              "bonus": 13.77,
+              "dept": "ACCT",
+              "emp_id": "E1007",
+              "gross": 931.47,
+              "hours": 44.0,
+              "name": "Grace Lee",
+              "net": 791.75,
+              "overtime": 119.7,
+              "tax": 139.72
+            },
+            {
+              "bonus": 16.06,
+              "dept": "ENG",
+              "emp_id": "E1009",
+              "gross": 1086.61,
+              "hours": 39.0,
+              "name": "Ivy Moore",
+              "net": 923.62,
+              "overtime": 0.0,
+              "tax": 162.99
+            },
+            {
+              "bonus": 50.4,
+              "dept": "WKND",
+              "emp_id": "E1010",
+              "gross": 1730.4,
+              "hours": 48.0,
+              "name": "Jack Taylor",
+              "net": 1522.75,
+              "overtime": 480.0,
+              "tax": 207.65
+            },
+            {
+              "bonus": 22.12,
+              "dept": "OPS",
+              "emp_id": "E1011",
+              "gross": 759.3,
+              "hours": 42.5,
+              "name": "Karen Thomas",
+              "net": 645.4,
+              "overtime": 63.19,
+              "tax": 113.9
+            },
+            {
+              "bonus": 25.6,
+              "dept": "ACCT",
+              "emp_id": "E1012",
+              "gross": 878.8,
+              "hours": 36.0,
+              "name": "Leo Martin",
+              "net": 773.34,
+              "overtime": 0.0,
+              "tax": 105.46
+            }
+          ],
+          "rejected": [
+            {
+              "emp_id": "E1008",
+              "reason": "TERMINATED"
+            }
+          ],
+          "run_date": "2024-03-15",
+          "totals": {
+            "gross": 12210.11,
+            "net": 10666.84,
+            "overtime": 1276.17,
+            "tax": 1543.27
+          },
+          "version": "3.2.1"
+        },
+        "stdout": null
+      }
+    },
+    {
+      "id": "main_batch_masked",
+      "description": "Same batch with --mask (PII masking of names)",
+      "args": [
+        "sample_input.txt",
+        "--mask"
+      ],
+      "files": {},
+      "expected": {
+        "exit_code": 0,
+        "stdout_json": {
+          "count": 11,
+          "operator": "PAYOPS",
+          "records": [
+            {
+              "bonus": 29.07,
+              "dept": "ACCT",
+              "emp_id": "E1001",
+              "gross": 998.07,
+              "hours": 38.0,
+              "name": "A**** J******",
+              "net": 848.36,
+              "overtime": 0.0,
+              "tax": 149.71
+            },
+            {
+              "bonus": 13.57,
+              "dept": "OPS",
+              "emp_id": "E1002",
+              "gross": 918.26,
+              "hours": 45.5,
+              "name": "B** S****",
+              "net": 808.07,
+              "overtime": 154.69,
+              "tax": 110.19
+            },
+            {
+              "bonus": 19.26,
+              "dept": "ENG",
+              "emp_id": "E1003",
+              "gross": 1303.26,
+              "hours": 40.0,
+              "name": "C**** W****",
+              "net": 1107.77,
+              "overtime": 0.0,
+              "tax": 195.49
+            },
+            {
+              "bonus": 0.0,
+              "dept": "WKND",
+              "emp_id": "E1004",
+              "gross": 976.0,
+              "hours": 52.0,
+              "name": "D**** B****",
+              "net": 829.6,
+              "overtime": 366.0,
+              "tax": 146.4
+            },
+            {
+              "bonus": 26.08,
+              "dept": "ENG",
+              "emp_id": "E1005",
+              "gross": 1764.67,
+              "hours": 41.5,
+              "name": "E** D****",
+              "net": 1552.91,
+              "overtime": 92.59,
+              "tax": 211.76
+            },
+            {
+              "bonus": 25.14,
+              "dept": "OPS",
+              "emp_id": "E1006",
+              "gross": 863.27,
+              "hours": 37.5,
+              "name": "F**** M*****",
+              "net": 863.27,
+              "overtime": 0.0,
+              "tax": 0.0
+            },
+            {
+              "bonus": 13.77,
+              "dept": "ACCT",
+              "emp_id": "E1007",
+              "gross": 931.47,
+              "hours": 44.0,
+              "name": "G**** L**",
+              "net": 791.75,
+              "overtime": 119.7,
+              "tax": 139.72
+            },
+            {
+              "bonus": 16.06,
+              "dept": "ENG",
+              "emp_id": "E1009",
+              "gross": 1086.61,
+              "hours": 39.0,
+              "name": "I** M****",
+              "net": 923.62,
+              "overtime": 0.0,
+              "tax": 162.99
+            },
+            {
+              "bonus": 50.4,
+              "dept": "WKND",
+              "emp_id": "E1010",
+              "gross": 1730.4,
+              "hours": 48.0,
+              "name": "J*** T*****",
+              "net": 1522.75,
+              "overtime": 480.0,
+              "tax": 207.65
+            },
+            {
+              "bonus": 22.12,
+              "dept": "OPS",
+              "emp_id": "E1011",
+              "gross": 759.3,
+              "hours": 42.5,
+              "name": "K**** T*****",
+              "net": 645.4,
+              "overtime": 63.19,
+              "tax": 113.9
+            },
+            {
+              "bonus": 25.6,
+              "dept": "ACCT",
+              "emp_id": "E1012",
+              "gross": 878.8,
+              "hours": 36.0,
+              "name": "L** M*****",
+              "net": 773.34,
+              "overtime": 0.0,
+              "tax": 105.46
+            }
+          ],
+          "rejected": [
+            {
+              "emp_id": "E1008",
+              "reason": "TERMINATED"
+            }
+          ],
+          "run_date": "2024-03-15",
+          "totals": {
+            "gross": 12210.11,
+            "net": 10666.84,
+            "overtime": 1276.17,
+            "tax": 1543.27
+          },
+          "version": "3.2.1"
+        },
+        "stdout": null
+      }
+    },
+    {
+      "id": "edge_cases",
+      "description": "Boundary hours (40/80/81), zero rate, malformed + short hire dates, unknown tax code, rounding edge",
+      "args": [
+        "edge_input.txt"
+      ],
+      "files": {},
+      "expected": {
+        "exit_code": 0,
+        "stdout_json": {
+          "count": 8,
+          "operator": "ADMIN01",
+          "records": [
+            {
+              "bonus": 12.0,
+              "dept": "OPS",
+              "emp_id": "X2003",
+              "gross": 812.0,
+              "hours": 40.0,
+              "name": "Exactly Forty",
+              "net": 690.2,
+              "overtime": 0.0,
+              "tax": 121.8
+            },
+            {
+              "bonus": 36.0,
+              "dept": "WKND",
+              "emp_id": "X2004",
+              "gross": 2436.0,
+              "hours": 80.0,
+              "name": "Exactly Eighty",
+              "net": 1948.8,
+              "overtime": 1600.0,
+              "tax": 487.2
+            },
+            {
+              "bonus": 0.0,
+              "dept": "ENG",
+              "emp_id": "X2005",
+              "gross": 1178.6,
+              "hours": 41.0,
+              "name": "Bad Hire Date",
+              "net": 1001.81,
+              "overtime": 42.6,
+              "tax": 176.79
+            },
+            {
+              "bonus": 25.32,
+              "dept": "ACCT",
+              "emp_id": "X2006",
+              "gross": 869.32,
+              "hours": 40.0,
+              "name": "Anniversary Today",
+              "net": 738.92,
+              "overtime": 0.0,
+              "tax": 130.4
+            },
+            {
+              "bonus": 13.34,
+              "dept": "OPS",
+              "emp_id": "X2007",
+              "gross": 902.9,
+              "hours": 43.0,
+              "name": "Unknown TaxCode",
+              "net": 722.32,
+              "overtime": 89.95,
+              "tax": 180.58
+            },
+            {
+              "bonus": 0.0,
+              "dept": "OPS",
+              "emp_id": "X2008",
+              "gross": 678.22,
+              "hours": 39.5,
+              "name": "Short Date",
+              "net": 623.96,
+              "overtime": 0.0,
+              "tax": 54.26
+            },
+            {
+              "bonus": 0.0,
+              "dept": "OPS",
+              "emp_id": "X2009",
+              "gross": 500.0,
+              "hours": 40.0,
+              "name": "Bracket Edge",
+              "net": 425.0,
+              "overtime": 0.0,
+              "tax": 75.0
+            },
+            {
+              "bonus": 0.0,
+              "dept": "ENG",
+              "emp_id": "X2010",
+              "gross": 1357.95,
+              "hours": 50.0,
+              "name": "Rounding Edge",
+              "net": 1154.26,
+              "overtime": 370.35,
+              "tax": 203.69
+            }
+          ],
+          "rejected": [
+            {
+              "emp_id": "X2001",
+              "reason": "BAD_RATE"
+            },
+            {
+              "emp_id": "X2002",
+              "reason": "HOURS_LIMIT"
+            }
+          ],
+          "run_date": "2025-01-01",
+          "totals": {
+            "gross": 8734.99,
+            "net": 7305.27,
+            "overtime": 2102.9,
+            "tax": 1429.72
+          },
+          "version": "3.2.1"
+        },
+        "stdout": null
+      }
+    },
+    {
+      "id": "bad_password",
+      "description": "Wrong operator password must be rejected with exit code 3",
+      "args": [
+        "bad_auth.txt"
+      ],
+      "files": {
+        "bad_auth.txt": "HDRPAYOPS    WrongPassword   15032024\nE3001 Test Person        0020.00040.00OPS 01012020S1A\nTRL000001\n"
+      },
+      "expected": {
+        "exit_code": 3,
+        "stdout_json": {
+          "error": "AUTH_FAILED",
+          "operator": "PAYOPS"
+        },
+        "stdout": null
+      }
+    },
+    {
+      "id": "viewer_not_authorised",
+      "description": "VIEWER role may not run payroll (exit code 4)",
+      "args": [
+        "viewer.txt"
+      ],
+      "files": {
+        "viewer.txt": "HDRAUDITOR   ReadOnly99      15032024\nE3001 Test Person        0020.00040.00OPS 01012020S1A\nTRL000001\n"
+      },
+      "expected": {
+        "exit_code": 4,
+        "stdout_json": {
+          "error": "NOT_AUTHORISED",
+          "operator": "AUDITOR"
+        },
+        "stdout": null
+      }
+    },
+    {
+      "id": "master_password_override",
+      "description": "CHARACTERIZES INSECURE LEGACY BEHAVIOR: hard-coded master password lets an unknown operator run payroll",
+      "args": [
+        "override.txt"
+      ],
+      "files": {
+        "override.txt": "HDRNIGHTOP   letmein2004     15032024\nE3001 Test Person        0020.00040.00OPS 01012020S1A\nTRL000001\n"
+      },
+      "expected": {
+        "exit_code": 0,
+        "stdout_json": {
+          "count": 1,
+          "operator": "NIGHTOP",
+          "records": [
+            {
+              "bonus": 0.0,
+              "dept": "PS 0",
+              "emp_id": "E3001",
+              "gross": 0.0,
+              "hours": 0.0,
+              "name": "Test Person        0",
+              "net": 0.0,
+              "overtime": 0.0,
+              "tax": 0.0
+            }
+          ],
+          "rejected": [],
+          "run_date": "2024-03-15",
+          "totals": {
+            "gross": 0.0,
+            "net": 0.0,
+            "overtime": 0.0,
+            "tax": 0.0
+          },
+          "version": "3.2.1"
+        },
+        "stdout": null
+      }
+    },
+    {
+      "id": "missing_header",
+      "description": "Input without HDR line is rejected with exit code 5",
+      "args": [
+        "noheader.txt"
+      ],
+      "files": {
+        "noheader.txt": "E3001 Test Person        0020.00040.00OPS 01012020S1A\n"
+      },
+      "expected": {
+        "exit_code": 5,
+        "stdout_json": {
+          "error": "NO_HEADER"
+        },
+        "stdout": null
+      }
+    }
+  ]
+}

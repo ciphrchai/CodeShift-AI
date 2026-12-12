@@ -1,0 +1,163 @@
+{
+  "description": "Golden characterization cases for the ES5 invoicing module. Expected values captured by running the legacy JS with Node.",
+  "entrypoint": "main.js",
+  "interpreter": "node",
+  "comparison": "json-records",
+  "record_collections": {
+    "invoices": "invoice_id"
+  },
+  "money_fields": [
+    "subtotal",
+    "discount",
+    "tax",
+    "total",
+    "grand_total"
+  ],
+  "money_tolerance": 0.01,
+  "cases": [
+    {
+      "id": "standard_orders",
+      "description": "Mixed orders, discounts, tax regions",
+      "args": [
+        "orders.json"
+      ],
+      "files": {},
+      "expected": {
+        "exit_code": 0,
+        "stdout_json": {
+          "generated_by": "INVSYS 1.4",
+          "invoices": [
+            {
+              "invoice_id": "INV-1001",
+              "customer": "Acme Corp",
+              "region": "CA",
+              "items": 5,
+              "subtotal": 68.67,
+              "discount": 6.87,
+              "tax": 4.48,
+              "total": 66.28
+            },
+            {
+              "invoice_id": "INV-1002",
+              "customer": "Globex",
+              "region": "NY",
+              "items": 7,
+              "subtotal": 787.5,
+              "discount": 0,
+              "tax": 69.89,
+              "total": 857.39
+            },
+            {
+              "invoice_id": "INV-1003",
+              "customer": "Initech",
+              "region": "TX",
+              "items": 13,
+              "subtotal": 21.85,
+              "discount": 7.53,
+              "tax": 0.9,
+              "total": 15.22
+            },
+            {
+              "invoice_id": "INV-1004",
+              "customer": "Umbrella",
+              "region": "OR",
+              "items": 40,
+              "subtotal": 107,
+              "discount": 16.05,
+              "tax": 0,
+              "total": 90.95
+            },
+            {
+              "invoice_id": "INV-1005",
+              "customer": "Stark Industries",
+              "region": "CA",
+              "items": 101,
+              "subtotal": 1004.49,
+              "discount": 190.85,
+              "tax": 58.99,
+              "total": 872.63
+            }
+          ],
+          "count": 5,
+          "grand_total": 1902.47
+        },
+        "stdout": null
+      }
+    },
+    {
+      "id": "edge_orders",
+      "description": "Empty lines, unknown region, negative qty, coupon stacking",
+      "args": [
+        "edge_orders.json"
+      ],
+      "files": {},
+      "expected": {
+        "exit_code": 0,
+        "stdout_json": {
+          "generated_by": "INVSYS 1.4",
+          "invoices": [
+            {
+              "invoice_id": "EDG-02",
+              "customer": "UNKNOWN",
+              "region": "MARS",
+              "items": 3,
+              "subtotal": 3.01,
+              "discount": 3.01,
+              "tax": 0,
+              "total": 0
+            },
+            {
+              "invoice_id": "EDG-03",
+              "customer": "Returns Inc",
+              "region": "NY",
+              "items": 1,
+              "subtotal": 0.5,
+              "discount": 0,
+              "tax": 0.04,
+              "total": 0.54
+            },
+            {
+              "invoice_id": "EDG-04",
+              "customer": "Coupon Hoarder",
+              "region": "TX",
+              "items": 1,
+              "subtotal": 9.99,
+              "discount": 9.99,
+              "tax": 0,
+              "total": 0
+            },
+            {
+              "invoice_id": "EDG-05",
+              "customer": "No Region",
+              "region": "ZZ",
+              "items": 3,
+              "subtotal": 100,
+              "discount": 23.5,
+              "tax": 3.82,
+              "total": 80.32
+            }
+          ],
+          "count": 4,
+          "grand_total": 80.86
+        },
+        "stdout": null
+      }
+    },
+    {
+      "id": "missing_file",
+      "description": "Missing input file -> error JSON, exit 2",
+      "args": [
+        "nope.json"
+      ],
+      "files": {},
+      "expected": {
+        "exit_code": 2,
+        "stdout_json": {
+          "error": "CANNOT_READ",
+          "file": "nope.json"
+        },
+        "stdout": null
+      }
+    }
+  ]
+}

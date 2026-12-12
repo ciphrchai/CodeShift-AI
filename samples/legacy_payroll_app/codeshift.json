@@ -1,0 +1,12 @@
+{
+  "name": "Legacy Payroll System (PAYBATCH)",
+  "description": "Undocumented 2004-era batch payroll & billing system: fixed-width ledger parser, float-based tax/overtime math, MD5 operator auth with a backdoor, and a batch runner that emits a JSON payroll summary.",
+  "language": "python",
+  "code_files": ["db_util.py", "tax_calc.py", "auth_mod.py", "payroll_runner.py"],
+  "assets": ["sample_input.txt", "edge_input.txt", "users.dat", "test_inputs.json"],
+  "entrypoint": "payroll_runner.py",
+  "run_args": ["sample_input.txt"],
+  "test_inputs": "test_inputs.json",
+  "characterization_suite": "expected_behavior.py",
+  "target_default": "python312"
+}

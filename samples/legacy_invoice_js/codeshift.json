@@ -1,0 +1,12 @@
+{
+  "name": "Legacy Invoicing Module (ES5 JavaScript)",
+  "description": "2011-era Node/ES5 invoicing batch: prototype-based Invoice class, Math.round money rounding, radix-less parseInt, coupon stacking. Target: modern Python 3.12.",
+  "language": "javascript",
+  "code_files": ["money.js", "pricing.js", "main.js"],
+  "assets": ["orders.json", "edge_orders.json", "test_inputs.json"],
+  "entrypoint": "main.js",
+  "run_args": ["orders.json"],
+  "test_inputs": "test_inputs.json",
+  "characterization_suite": "expected_behavior.py",
+  "target_default": "python312"
+}

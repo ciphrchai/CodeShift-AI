@@ -1,0 +1,15 @@
+{
+  "default_region": "ZZ",
+  "orders": [
+    {"id": "EDG-01", "customer": "Empty Lines Ltd", "region": "CA", "lines": []},
+    {"id": "EDG-02", "region": "MARS", "coupons": ["BOGUS", "FLAT5"],
+     "lines": [{"sku": "ROCK", "qty": "3 boxes", "price": 1.005}]},
+    {"id": "EDG-03", "customer": "Returns Inc", "region": "NY",
+     "lines": [{"sku": "RET", "qty": -2, "price": 50}, {"sku": "KEEP", "qty": 1, "price": 0.5}]},
+    {"id": "EDG-04", "customer": "Coupon Hoarder", "region": "TX", "coupons": ["FLAT5", "FLAT5", "FLAT5"],
+     "lines": [{"sku": "CHEAP", "qty": 1, "price": 9.99}]},
+    {"id": "EDG-05", "customer": "No Region", "coupons": ["VIP", "SAVE10"],
+     "lines": [{"sku": "MIX", "qty": 3, "price": 33.333}]},
+    {"id": "EDG-06", "customer": "Bad Qty", "region": "CA", "lines": [{"sku": "X", "qty": "abc", "price": 10}]}
+  ]
+}

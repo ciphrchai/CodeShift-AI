@@ -1,0 +1,15 @@
+{
+  "default_region": "TX",
+  "orders": [
+    {"id": "INV-1001", "customer": "Acme Corp", "region": "CA", "coupons": ["SAVE10"],
+     "lines": [{"sku": "WID-1", "qty": 3, "price": 19.99}, {"sku": "GAD-7", "qty": "2", "price": 4.35}]},
+    {"id": "INV-1002", "customer": "Globex", "region": "NY", "coupons": [],
+     "lines": [{"sku": "SRV-HR", "qty": 7, "price": 112.5}]},
+    {"id": "INV-1003", "customer": "Initech", "coupons": ["FLAT5", "VIP"],
+     "lines": [{"sku": "TPS-RPT", "qty": 12, "price": 1.15}, {"sku": "STAPLER", "qty": 1, "price": 8.05}]},
+    {"id": "INV-1004", "customer": "Umbrella", "region": "OR", "coupons": ["VIP"],
+     "lines": [{"sku": "VAX-9", "qty": 40, "price": 2.675}]},
+    {"id": "INV-1005", "customer": "Stark Industries", "region": "CA", "coupons": ["SAVE10", "SAVE10"],
+     "lines": [{"sku": "ARC-R", "qty": 1, "price": 999.99}, {"sku": "BOLT", "qty": 100, "price": 0.045}]}
+  ]
+}

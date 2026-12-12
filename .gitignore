@@ -1,0 +1,33 @@
+# Environment secrets
+.env
+backend/.env
+.env.*
+!.env.example
+!backend/.env.example
+
+# Runtime job artifacts (excluded from Git; preserved on disk)
+.codeshift_data/
+backend/storage/jobs/
+
+# Node / Frontend
+node_modules/
+frontend/node_modules/
+frontend/dist/
+
+# Python
+.venv/
+venv/
+backend/.venv/
+__pycache__/
+*.pyc
+*.py[cod]
+.pytest_cache/
+
+# Logs & OS
+*.log
+.DS_Store
+Thumbs.db
+
+# Archives
+CodeShift_AI.zip
+legacy_loan_ledger.zip
