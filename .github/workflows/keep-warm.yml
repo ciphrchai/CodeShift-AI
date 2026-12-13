@@ -1,0 +1,16 @@
+name: Keep Render Service Warm
+
+on:
+  schedule:
+    # Ping /api/health every 10 minutes so the Render free-tier container stays awake for evaluators
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+jobs:
+  health-ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping CodeShift AI health endpoint
+        run: |
+          curl --fail --silent --show-error --max-time 60 https://codeshift-ai-cjri.onrender.com/api/health
+          echo ""
