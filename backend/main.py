@@ -18,7 +18,8 @@ load_dotenv(Path(__file__).resolve().parent / ".env", override=False)
 
 from fastapi import FastAPI, File, Form, HTTPException, Query, Request, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse, Response, StreamingResponse
+from fastapi.responses import FileResponse, JSONResponse, Response, StreamingResponse
+from fastapi.staticfiles import StaticFiles
 
 from backend.config import (
     ALLOWED_ASSET_EXTENSIONS,
@@ -643,3 +644,20 @@ async def download_modernized_zip(job_id: str):
         media_type="application/zip",
         headers={"Content-Disposition": f'attachment; filename="codeshift_modernized_{job_id}.zip"'},
     )
+
+
+# ---------------- Production SPA Static Serving (Single-URL Docker Deploy) ----------------
+_FRONTEND_DIST = _REPO_ROOT / "frontend" / "dist"
+if _FRONTEND_DIST.exists() and (_FRONTEND_DIST / "index.html").exists():
+    _assets_dir = _FRONTEND_DIST / "assets"
+    if _assets_dir.exists():
+        app.mount("/assets", StaticFiles(directory=str(_assets_dir)), name="frontend-assets")
+
+    @app.get("/{full_path:path}", include_in_schema=False)
+    async def serve_spa(full_path: str):
+        if full_path.startswith("api/") or full_path == "api":
+            raise _api_error(404, "NOT_FOUND", f"API endpoint `/{full_path}` not found.")
+        candidate = (_FRONTEND_DIST / full_path).resolve()
+        if full_path and candidate.is_file() and _FRONTEND_DIST.resolve() in candidate.parents:
+            return FileResponse(candidate)
+        return FileResponse(_FRONTEND_DIST / "index.html")
